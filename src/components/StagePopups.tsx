@@ -27,6 +27,7 @@ interface PopoverShellProps {
   title: string;
   subtitle?: string;
   widthClass: string;
+  minHeightClass?: string;
   onClose: () => void;
   closeLabel: string;
   children: ReactNode;
@@ -37,6 +38,7 @@ function PopoverShell({
   title,
   subtitle,
   widthClass,
+  minHeightClass = 'min-h-[min(280px,calc(100dvh-5.5rem))]',
   onClose,
   closeLabel,
   children,
@@ -45,12 +47,12 @@ function PopoverShell({
     <div
       role="dialog"
       aria-label={title}
-      className={`fixed inset-x-3 top-16 z-40 flex max-h-[74vh] flex-col rounded-2xl border border-amber-400/35 bg-slate-950/95 p-3.5 text-slate-100 shadow-[0_18px_45px_rgba(0,0,0,0.55)] backdrop-blur-md sm:absolute sm:inset-x-auto sm:top-full sm:right-0 sm:mt-2.5 ${widthClass}`}
+      className={`fixed inset-x-3 top-16 z-40 flex max-h-[min(640px,calc(100dvh-5.5rem))] flex-col rounded-2xl border border-amber-400/35 bg-slate-950/95 p-3.5 text-slate-100 shadow-[0_18px_45px_rgba(0,0,0,0.55)] backdrop-blur-md sm:absolute sm:inset-x-auto sm:top-full sm:right-0 sm:mt-2.5 ${minHeightClass} ${widthClass}`}
     >
       {/* Tooltip caret */}
       <div className="pointer-events-none absolute -top-1.5 right-6 hidden h-3 w-3 rotate-45 border-t border-l border-amber-400/35 bg-slate-950 sm:block" />
 
-      <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-2.5">
+      <div className="flex shrink-0 items-center justify-between gap-2 border-b border-white/10 pb-2.5">
         <div className="flex min-w-0 items-center gap-2">
           <div className="shrink-0 rounded-lg bg-white/10 p-1.5">{icon}</div>
           <div className="min-w-0">
@@ -68,7 +70,9 @@ function PopoverShell({
         </button>
       </div>
 
-      <div className="mt-2.5 flex min-h-0 flex-1 flex-col">{children}</div>
+      <div className="mt-2.5 flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain pr-0.5">
+        {children}
+      </div>
     </div>
   );
 }
@@ -311,7 +315,7 @@ export function QuickParticipantsPopover({
             </div>
           )}
 
-          <div className="min-h-[120px] flex-1 divide-y divide-white/5 overflow-y-auto rounded-xl border border-white/10 bg-slate-900/60">
+          <div className="min-h-[160px] flex-1 divide-y divide-white/5 overflow-y-auto overscroll-contain rounded-xl border border-white/10 bg-slate-900/60">
             {filtered.length === 0 ? (
               <div className="p-4 text-center text-xs text-slate-400">
                 Tidak ada peserta yang ditampilkan.
@@ -384,6 +388,7 @@ export function PrizeAllocationPopover({
       title="Alokasi Hadiah"
       subtitle="Batas doorprize tersedia"
       widthClass="sm:w-[320px]"
+      minHeightClass="min-h-0"
       onClose={onClose}
       closeLabel="Tutup popover alokasi hadiah"
     >
@@ -585,7 +590,7 @@ export function QuickWinnersPopover({
         )}
 
         {/* List */}
-        <div className="min-h-[120px] flex-1 space-y-1.5 overflow-y-auto pr-0.5">
+        <div className="min-h-[160px] flex-1 space-y-1.5 overflow-y-auto overscroll-contain pr-0.5">
           {filtered.length === 0 ? (
             <div className="rounded-xl border border-dashed border-white/15 p-5 text-center text-xs text-slate-400">
               {winners.length === 0
