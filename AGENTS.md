@@ -43,6 +43,8 @@ Target deploy utama adalah **1 file HTML statis mandiri (`dist/index.html`)** ya
 | `src/components/OperatorDrawer.tsx` | Panel operator tersembunyi dengan tab **Peserta**, **Undangan**, **Pemenang**, dan **Pengaturan** (multi-select, mulai ulang vs reset). |
 | `src/components/SetupWizard.tsx` | Wizard setup awal (pilih *Import Konfigurasi `.json`* atau *Buat Baru* step-by-step -> impor peserta/kosong). |
 | `src/components/SpreadsheetImportBox.tsx` | Komponen bersama upload Excel/CSV, 3 tombol download template, mapping kolom, dan pratinjau data. |
+| `.github/workflows/ci.yml` | GitHub Actions CI untuk menjalankan unit test, type-check, build, dan upload artifact `dist/index.html`. |
+| `.github/workflows/release.yml` | GitHub Actions Release untuk membangun dan melampirkan `dist/index.html` otomatis saat Release dipublikasikan. |
 
 ---
 

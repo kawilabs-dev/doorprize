@@ -119,10 +119,26 @@ Jika file hanya berisi **1 kolom (Nama saja)** atau **2 kolom (Nama + Asal)** ba
 
 ---
 
+## Otomasi CI/CD (GitHub Actions)
+
+Proyek ini memiliki dua workflow otomatis di `.github/workflows/`:
+
+1. **[ci.yml](.github/workflows/ci.yml)** — Berjalan otomatis setiap ada `push` atau `pull_request` ke branch `master` / `main`:
+   - Menjalankan `npm ci`, `npm test` (`vitest run`), dan `npm run build` (`tsc --noEmit && vite build`).
+   - Memastikan `dist/index.html` berhasil ter-generate dan mengunggahnya sebagai artifact workflow (`doorprize-singlefile-html`).
+2. **[release.yml](.github/workflows/release.yml)** — Berjalan otomatis ketika Anda membuat/mempublikasikan **GitHub Release** baru (`release: published`):
+   - Menjalankan `npm test` dan `npm run build`.
+   - Otomatis melampirkan file hasil build `index.html` (`dist/index.html`) ke asset **GitHub Release** tersebut.
+
+---
+
 ## Struktur Proyek
 
 ```text
 doorprize/
+├── .github/workflows/
+│   ├── ci.yml                      # CI otomatis test & build + upload artifact
+│   └── release.yml                 # Otomatis build & attach index.html ke Release
 ├── dist/
 │   └── index.html                  # Hasil build 1 file HTML statis offline
 ├── templates/
